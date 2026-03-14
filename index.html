@@ -1,0 +1,1541 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institute of Digital Risk (IDR) - Advancing the Future of Digital Risk</title>
+    <meta name="description" content="IDR is an industry-led training and deployment institute for digital, cyber, and technology risk. Academy, innovation, and advisory services.">
+    <meta name="theme-color" content="#ff6b00">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="1.png">
+
+    <style>
+        :root {
+            --bg: #f7f2ec;
+            --surface: #fffaf6;
+            --surface-strong: #ffffff;
+            --surface-dark: #101010;
+            --text: #131313;
+            --text-soft: #5f5953;
+            --text-inverse: #f8f6f3;
+            --line: rgba(19, 19, 19, 0.1);
+            --accent: #ff6b00;
+            --accent-deep: #d95500;
+            --shadow-soft: 0 18px 50px rgba(16, 16, 16, 0.08);
+            --shadow-strong: 0 28px 70px rgba(16, 16, 16, 0.16);
+            --radius-lg: 28px;
+            --max-width: 1180px;
+            --header-height: 88px;
+            --transition: 220ms ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Manrope", "Segoe UI", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 107, 0, 0.14), transparent 34%),
+                radial-gradient(circle at 85% 12%, rgba(255, 188, 136, 0.3), transparent 24%),
+                linear-gradient(180deg, #fcf8f4 0%, #f3ece5 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(19, 19, 19, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(19, 19, 19, 0.025) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 80%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 1rem;
+            top: -3rem;
+            background: var(--accent);
+            color: #fff;
+            padding: 0.75rem 1rem;
+            border-radius: 999px;
+            z-index: 1001;
+            transition: top var(--transition);
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        .site-header {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 1000;
+            padding: 1rem 1.25rem 0;
+        }
+
+        .site-header.is-scrolled .nav-shell {
+            box-shadow: var(--shadow-soft);
+            border-color: rgba(19, 19, 19, 0.12);
+            background: rgba(255, 250, 246, 0.9);
+        }
+
+        .nav-shell {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0.95rem 1.25rem;
+            border: 1px solid rgba(19, 19, 19, 0.08);
+            border-radius: 22px;
+            background: rgba(255, 250, 246, 0.8);
+            backdrop-filter: blur(18px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: box-shadow var(--transition), border-color var(--transition), background var(--transition);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            text-decoration: none;
+            min-width: 50px;
+        }
+
+        .brand img {
+            height: 40px;
+            width: auto;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .brand-copy {
+            min-width: 0;
+        }
+
+        .brand-copy strong {
+            display: block;
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: 0.96rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-copy span {
+            display: block;
+            color: var(--text-soft);
+            font-size: 0.82rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links ul {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-soft);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--text);
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border-radius: 999px;
+            padding: 0.9rem 1.2rem;
+            background: var(--text);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: transform var(--transition), background var(--transition);
+        }
+
+        .nav-cta:hover,
+        .nav-cta:focus-visible {
+            background: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: var(--surface-strong);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mobile-toggle span {
+            width: 18px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 999px;
+            transition: transform var(--transition), opacity var(--transition);
+        }
+
+        .mobile-toggle[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .mobile-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        main {
+            padding-top: calc(var(--header-height) + 1.75rem);
+            overflow: hidden;
+        }
+
+        section {
+            padding: 1.25rem 1.25rem 0;
+        }
+
+        .section-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(19, 19, 19, 0.08);
+            border-radius: 32px;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.45rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--accent-deep);
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-kicker::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 5px rgba(255, 107, 0, 0.12);
+        }
+
+        .section-heading {
+            max-width: 720px;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-heading h2 {
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: clamp(2rem, 4vw, 3.25rem);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+            margin-bottom: 1rem;
+        }
+
+        .section-heading p {
+            color: var(--text-soft);
+            font-size: 1.05rem;
+            max-width: 62ch;
+        }
+
+        .hero {
+            padding-top: 0;
+        }
+
+        .hero-shell {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(2rem, 4vw, 3rem);
+        }
+
+        .hero-shell::before {
+            content: "";
+            position: absolute;
+            right: -120px;
+            top: -140px;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.28), rgba(255, 107, 0, 0));
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-copy h1 {
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: clamp(3rem, 6vw, 5.8rem);
+            line-height: 0.95;
+            letter-spacing: -0.06em;
+            max-width: 11ch;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-copy h1 span {
+            color: var(--accent);
+        }
+
+        .hero-copy p {
+            color: var(--text-soft);
+            font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+            max-width: 58ch;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 1rem 1.35rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            text-decoration: none;
+            font-weight: 800;
+            transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, var(--accent), #ff8f36);
+            color: #fff;
+            box-shadow: 0 18px 30px rgba(255, 107, 0, 0.25);
+        }
+        .button-primary:hover,
+        .button-primary:focus-visible {
+            box-shadow: 0 24px 34px rgba(255, 107, 0, 0.3);
+        }
+
+        .button-secondary {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: rgba(19, 19, 19, 0.12);
+            color: var(--text);
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .hero-tag {
+            padding: 0.6rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(19, 19, 19, 0.05);
+            color: var(--text-soft);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .hero-panel {
+            position: relative;
+            z-index: 1;
+            padding: 1.35rem;
+            border-radius: 28px;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 45%),
+                linear-gradient(160deg, #131313 0%, #242424 100%);
+            color: var(--text-inverse);
+            box-shadow: var(--shadow-strong);
+            overflow: hidden;
+        }
+
+        .hero-panel::after {
+            content: "";
+            position: absolute;
+            inset: auto -40px -70px auto;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.34), rgba(255, 107, 0, 0));
+            pointer-events: none;
+        }
+
+        .panel-label {
+            display: inline-flex;
+            padding: 0.4rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+        }
+
+        .panel-title {
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: 1.6rem;
+            line-height: 1.08;
+            max-width: 12ch;
+            margin-bottom: 1.4rem;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric {
+            padding: 1rem;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .metric strong {
+            display: block;
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric span {
+            display: block;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.85rem;
+        }
+
+        .signal-list {
+            display: grid;
+            gap: 0.8rem;
+            margin-top: 1.25rem;
+        }
+
+        .signal-item {
+            padding: 0.95rem 1rem;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .signal-item strong {
+            display: block;
+            color: #fff;
+            margin-bottom: 0.15rem;
+        }
+
+        .signal-item span {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.9rem;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            padding: 1.2rem 1.25rem;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(19, 19, 19, 0.08);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: 1.75rem;
+            letter-spacing: -0.04em;
+        }
+
+        .stat-card span {
+            display: block;
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+
+        .about-grid,
+        .community-grid,
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(300px, 0.92fr);
+            gap: 1.5rem;
+        }
+
+        .content-panel,
+        .accent-panel,
+        .contact-panel,
+        .form-shell {
+            border-radius: var(--radius-lg);
+            padding: clamp(1.5rem, 3vw, 2.1rem);
+        }
+
+        .content-panel {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(19, 19, 19, 0.08);
+        }
+
+        .content-panel p + p {
+            margin-top: 1rem;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 0.95rem;
+            color: var(--accent-deep);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.8rem;
+        }
+
+        .content-panel h3,
+        .accent-panel h3,
+        .contact-panel h3,
+        .form-shell h3 {
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: 1.45rem;
+            line-height: 1.12;
+            margin-bottom: 1rem;
+        }
+
+        .content-panel p,
+        .accent-panel p,
+        .contact-panel p,
+        .form-shell p {
+            color: var(--text-soft);
+        }
+
+        .accent-panel {
+            position: relative;
+            background: linear-gradient(180deg, #1a1a1a 0%, #101010 100%);
+            color: var(--text-inverse);
+            overflow: hidden;
+        }
+
+        .accent-panel::before {
+            content: "";
+            position: absolute;
+            inset: auto -70px -70px auto;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.38), rgba(255, 107, 0, 0));
+            pointer-events: none;
+        }
+
+        .accent-panel p {
+            color: rgba(248, 246, 243, 0.76);
+        }
+
+        .check-list,
+        .sector-list,
+        .contact-list,
+        .link-list {
+            list-style: none;
+            display: grid;
+            gap: 0.9rem;
+            margin-top: 1.2rem;
+        }
+
+        .check-list li,
+        .sector-list li,
+        .contact-list li,
+        .link-list li {
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .check-list li::before,
+        .sector-list li::before,
+        .contact-list li::before,
+        .link-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.68rem;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .service-card {
+            position: relative;
+            padding: 1.5rem;
+            border-radius: 26px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72));
+            border: 1px solid rgba(19, 19, 19, 0.08);
+            box-shadow: var(--shadow-soft);
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+        }
+
+        .service-card:hover,
+        .service-card:focus-within {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px rgba(19, 19, 19, 0.12);
+            border-color: rgba(255, 107, 0, 0.24);
+        }
+
+        .service-step {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(255, 107, 0, 0.12);
+            color: var(--accent-deep);
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: 1.35rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .service-card p {
+            color: var(--text-soft);
+        }
+
+        .service-card ul {
+            list-style: none;
+            display: grid;
+            gap: 0.7rem;
+            margin-top: 1rem;
+        }
+
+        .service-card li {
+            color: var(--text-soft);
+            padding-top: 0.7rem;
+            border-top: 1px solid rgba(19, 19, 19, 0.08);
+            font-size: 0.94rem;
+        }
+        .pipeline-shell {
+            margin-top: 1.5rem;
+            padding: clamp(1.5rem, 3vw, 2rem);
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(19, 19, 19, 0.98), rgba(38, 38, 38, 0.96));
+            color: var(--text-inverse);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .pipeline-shell h3 {
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: 1.55rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pipeline-shell p {
+            color: rgba(248, 246, 243, 0.72);
+            max-width: 58ch;
+            margin-bottom: 1.5rem;
+        }
+
+        .pipeline-track {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .pipeline-step {
+            padding: 1.15rem;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .pipeline-step strong {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(255, 107, 0, 0.14);
+            color: #ffb98a;
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            margin-bottom: 0.85rem;
+        }
+
+        .pipeline-step h4 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .pipeline-step span {
+            color: rgba(248, 246, 243, 0.7);
+            font-size: 0.92rem;
+        }
+
+        .community-board {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.72));
+            border: 1px solid rgba(19, 19, 19, 0.08);
+            border-radius: 28px;
+            padding: clamp(1.5rem, 3vw, 2rem);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .sector-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .outcome-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .outcome-card {
+            padding: 1.35rem;
+            border-radius: 24px;
+            background: linear-gradient(180deg, rgba(19, 19, 19, 0.98), rgba(36, 36, 36, 0.96));
+            color: var(--text-inverse);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .outcome-card strong {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #fff;
+        }
+
+        .outcome-card p {
+            color: rgba(248, 246, 243, 0.72);
+            font-size: 0.95rem;
+        }
+
+        .contact-section .section-card {
+            background: linear-gradient(135deg, #151515 0%, #252525 100%);
+            color: var(--text-inverse);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .contact-section .section-card::before {
+            content: "";
+            position: absolute;
+            left: -120px;
+            bottom: -120px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.22), rgba(255, 107, 0, 0));
+            pointer-events: none;
+        }
+
+        .contact-panel {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-panel p,
+        .contact-panel a,
+        .contact-panel li {
+            color: rgba(248, 246, 243, 0.78);
+        }
+
+        .contact-panel a:hover,
+        .contact-panel a:focus-visible {
+            color: #fff;
+        }
+
+        .form-shell {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .form-shell p {
+            color: var(--text-soft);
+            margin-bottom: 1.2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.45rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid rgba(19, 19, 19, 0.12);
+            background: #fff;
+            padding: 0.95rem 1rem;
+            color: var(--text);
+            transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(255, 107, 0, 0.6);
+            box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.14);
+            transform: translateY(-1px);
+        }
+
+        .form-group textarea {
+            min-height: 136px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .form-note {
+            margin-top: 1rem;
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+
+        .form-status {
+            min-height: 1.5rem;
+            margin-top: 0.8rem;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--accent-deep);
+        }
+
+        footer {
+            padding: 1.25rem 1.25rem 2rem;
+        }
+
+        .footer-shell {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 1.6rem 1.8rem;
+            border-radius: 28px;
+            background: rgba(19, 19, 19, 0.97);
+            color: rgba(248, 246, 243, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-brand img {
+            height: 56px;
+            width: auto;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.3rem;
+        }
+
+        .footer-nav a {
+            color: rgba(248, 246, 243, 0.72);
+            text-decoration: none;
+        }
+
+        .footer-nav a:hover,
+        .footer-nav a:focus-visible {
+            color: #fff;
+        }
+
+        .footer-copy {
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 1rem;
+            font-size: 0.88rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 700ms ease, transform 700ms ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 1080px) {
+            .hero-grid,
+            .about-grid,
+            .community-grid,
+            .contact-grid,
+            .services-grid,
+            .pipeline-track {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-grid,
+            .hero-stats {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .sector-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 840px) {
+            .site-header {
+                padding-inline: 0.9rem;
+            }
+
+            .nav-shell {
+                padding: 0.85rem 1rem;
+            }
+
+            .mobile-toggle {
+                display: inline-flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: calc(100% + 0.7rem);
+                left: 0.9rem;
+                right: 0.9rem;
+                padding: 1rem;
+                border-radius: 24px;
+                border: 1px solid rgba(19, 19, 19, 0.08);
+                background: rgba(255, 250, 246, 0.97);
+                box-shadow: var(--shadow-soft);
+                backdrop-filter: blur(18px);
+                flex-direction: column;
+                align-items: stretch;
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(-10px);
+                transition: opacity var(--transition), transform var(--transition);
+            }
+
+            .nav-links.is-open {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+
+            .nav-links ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.9rem;
+            }
+
+            .nav-cta {
+                width: 100%;
+            }
+
+            main {
+                padding-top: calc(var(--header-height) + 1rem);
+            }
+
+            .hero-shell {
+                padding: 1.5rem;
+            }
+
+            .hero-copy h1 {
+                font-size: clamp(2.7rem, 11vw, 4.3rem);
+            }
+        }
+
+        @media (max-width: 640px) {
+            section,
+            footer {
+                padding-inline: 0.9rem;
+            }
+
+            .brand-copy span {
+                display: none;
+            }
+
+            .metric-grid,
+            .hero-stats,
+            .hero-actions,
+            .services-grid,
+            .pipeline-track,
+            .about-grid,
+            .community-grid,
+            .contact-grid,
+            .sector-list {
+                grid-template-columns: 1fr;
+            }
+
+            .button,
+            .button-secondary,
+            .button-primary {
+                width: 100%;
+            }
+
+            .section-card,
+            .content-panel,
+            .accent-panel,
+            .community-board,
+            .outcome-card,
+            .contact-panel,
+            .form-shell,
+            .footer-shell {
+                border-radius: 24px;
+            }
+
+            .footer-shell {
+                padding: 1.4rem;
+            }
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(255, 107, 0, 0.5);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="site-header" id="site-header">
+        <div class="nav-shell">
+            <a href="#main" class="brand" aria-label="Institute of Digital Risk home">
+                <img src="2.png" alt="Institute of Digital Risk">
+                <div class="brand-copy">
+                    <strong>Institute of Digital Risk</strong>
+                    <span>Industry-led training, innovation, and advisory</span>
+                </div>
+            </a>
+
+            <button class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="site-nav" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="site-nav">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Model</a></li>
+                    <li><a href="#community">Community</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#contact" class="nav-cta">Start a conversation</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero">
+            <div class="section-inner">
+                <div class="section-card hero-shell">
+                    <div class="hero-grid">
+                        <div class="hero-copy reveal">
+                            <div class="section-kicker">Digital risk, made deployment-ready</div>
+                            <h1>Building the next generation of <span>digital risk leaders</span></h1>
+                            <p>IDR combines academic depth, industry-led delivery, and hands-on deployment pathways to prepare practitioners for cyber, technology, and operational risk roles in high-consequence environments.</p>
+
+                            <div class="hero-actions">
+                                <a href="#services" class="button button-primary">Explore the model</a>
+                                <a href="#contact" class="button button-secondary">Hire talent or partner</a>
+                            </div>
+
+                            <div class="hero-tags" aria-label="Key focus areas">
+                                <span class="hero-tag">Academy</span>
+                                <span class="hero-tag">Innovation Lab</span>
+                                <span class="hero-tag">Advisory Services</span>
+                                <span class="hero-tag">Employer Pipeline</span>
+                            </div>
+                        </div>
+
+                        <aside class="hero-panel reveal" aria-label="IDR highlights">
+                            <span class="panel-label">Inside the IDR engine</span>
+                            <h2 class="panel-title">Train talent. Shape frameworks. Deploy capability.</h2>
+
+                            <div class="metric-grid">
+                                <div class="metric">
+                                    <strong>3</strong>
+                                    <span>core service pillars</span>
+                                </div>
+                                <div class="metric">
+                                    <strong>4</strong>
+                                    <span>pipeline stages</span>
+                                </div>
+                                <div class="metric">
+                                    <strong>1</strong>
+                                    <span>shared mission</span>
+                                </div>
+                            </div>
+
+                            <div class="signal-list">
+                                <div class="signal-item">
+                                    <strong>Academy-led readiness</strong>
+                                    <span>Practical training for digital, cyber, and technology risk roles.</span>
+                                </div>
+                                <div class="signal-item">
+                                    <strong>Applied innovation</strong>
+                                    <span>AI governance, risk models, and modern control design for emerging threats.</span>
+                                </div>
+                                <div class="signal-item">
+                                    <strong>Industry alignment</strong>
+                                    <span>Built for regulated sectors that need resilient teams, not just theory.</span>
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <div class="hero-stats reveal" aria-label="Key impact areas">
+                        <div class="stat-card">
+                            <strong>Academia</strong>
+                            <span>Research-informed programs shaped with university collaboration.</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong>Industry</strong>
+                            <span>Real delivery context from sectors where digital risk has operational impact.</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong>Deployment</strong>
+                            <span>A clearer path from learning and mentoring into real-world roles.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about">
+            <div class="section-inner">
+                <div class="section-heading reveal">
+                    <div class="section-kicker">About IDR</div>
+                    <h2>An institute designed for the reality of modern digital risk.</h2>
+                    <p>The Institute of Digital Risk bridges the gap between academic insight and operational execution, helping practitioners build judgment, confidence, and practical fluency in environments where resilience matters.</p>
+                </div>
+
+                <div class="about-grid">
+                    <article class="content-panel reveal">
+                        <span class="eyebrow">Why it exists</span>
+                        <h3>From theory-heavy education to industry-ready capability.</h3>
+                        <p><strong>Institute of Digital Risk (IDR)</strong> is an industry-led training and deployment institute focused on digital, cyber, and technology risk roles in regulated and high-consequence settings.</p>
+                        <p>Its model blends academic collaboration with real-world project delivery, so practitioners build the kind of applied thinking employers actually need: governance judgment, framework fluency, communication, and execution under pressure.</p>
+                    </article>
+
+                    <aside class="accent-panel reveal">
+                        <span class="eyebrow">What makes it different</span>
+                        <h3>Research-backed learning with live operational relevance.</h3>
+                        <p>IDR partners with leading UK universities and industry stakeholders to create an experience that feels closer to a professional launch platform than a conventional training provider.</p>
+                        <ul class="check-list">
+                            <li>Curricula informed by research and current regulatory expectations.</li>
+                            <li>Hands-on exercises, simulated environments, and delivery-oriented practice.</li>
+                            <li>A stronger path from early career potential to employer-ready contribution.</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="section-inner">
+                <div class="section-heading reveal">
+                    <div class="section-kicker">Our model</div>
+                    <h2>Three connected pillars that turn learning into momentum.</h2>
+                    <p>IDR is more than a course catalog. Its academy, innovation capability, and advisory work reinforce one another, creating a loop between talent development, emerging risk insight, and employer needs.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card reveal">
+                        <div class="service-step">01</div>
+                        <h3>Academy</h3>
+                        <p>Immersive programs and bootcamps covering digital risk foundations through advanced cyber and technology risk topics.</p>
+                        <ul>
+                            <li>Structured pathways for students and early-career professionals.</li>
+                            <li>Hands-on exercises that mirror workplace expectations.</li>
+                            <li>Mentoring and practical readiness for regulated environments.</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-step">02</div>
+                        <h3>Innovation and incubation</h3>
+                        <p>Development of next-generation risk models, AI governance frameworks, and new operating approaches for evolving digital threats.</p>
+                        <ul>
+                            <li>Exploration of emerging technologies and control models.</li>
+                            <li>Framework design grounded in real implementation needs.</li>
+                            <li>IP creation that keeps partner organizations ahead of the curve.</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-step">03</div>
+                        <h3>Advisory services</h3>
+                        <p>Support for organizations implementing resilient risk management and governance practices across modern technology estates.</p>
+                        <ul>
+                            <li>Alignment with standards such as NIST, ISO 27001, and NIS2.</li>
+                            <li>Practical guidance for embedding risk-aware cultures.</li>
+                            <li>Delivery support for governance, resilience, and regulatory response.</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="pipeline-shell reveal">
+                    <h3>The IDR pipeline</h3>
+                    <p>A simple operating model connects education, opportunity, innovation, and deployment so people and organizations move forward together.</p>
+                    <div class="pipeline-track" aria-label="IDR pipeline stages">
+                        <div class="pipeline-step">
+                            <strong>01</strong>
+                            <h4>Train</h4>
+                            <span>Build strong foundations and practice through rigorous applied learning.</span>
+                        </div>
+                        <div class="pipeline-step">
+                            <strong>02</strong>
+                            <h4>Hire</h4>
+                            <span>Connect high-potential practitioners with employers who need capability.</span>
+                        </div>
+                        <div class="pipeline-step">
+                            <strong>03</strong>
+                            <h4>Innovate</h4>
+                            <span>Turn field insight into improved methods, frameworks, and tools.</span>
+                        </div>
+                        <div class="pipeline-step">
+                            <strong>04</strong>
+                            <h4>Deploy</h4>
+                            <span>Place practitioners and ideas into environments where resilience is critical.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="community">
+            <div class="section-inner">
+                <div class="section-heading reveal">
+                    <div class="section-kicker">Community</div>
+                    <h2>Built for people and sectors where digital risk has real consequences.</h2>
+                    <p>IDR serves learners, practitioners, employers, and institutions that need a sharper way to develop talent and strengthen digital resilience.</p>
+                </div>
+
+                <div class="community-grid">
+                    <article class="community-board reveal">
+                        <span class="eyebrow">Who we serve</span>
+                        <h3>From students entering the field to organizations building mature risk capability.</h3>
+                        <p>Whether someone is starting out, transitioning into a new risk role, or leading teams through digital transformation, IDR creates a pathway with structure, community, and practical credibility.</p>
+                        <ul class="sector-list">
+                            <li>Financial services and banking</li>
+                            <li>Critical infrastructure and energy</li>
+                            <li>Healthcare and transport</li>
+                            <li>Government and regulators</li>
+                            <li>Technology and cloud providers</li>
+                            <li>Organizations navigating major digital change</li>
+                        </ul>
+                    </article>
+
+                    <div class="outcome-grid">
+                        <article class="outcome-card reveal">
+                            <strong>For learners</strong>
+                            <p>Gain practical exposure, professional signal, and a clearer route into digital risk careers.</p>
+                        </article>
+                        <article class="outcome-card reveal">
+                            <strong>For employers</strong>
+                            <p>Access talent that understands frameworks, communication, and operational risk context.</p>
+                        </article>
+                        <article class="outcome-card reveal">
+                            <strong>For the wider ecosystem</strong>
+                            <p>Create a stronger bridge between universities, industry, and emerging risk research.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="contact-section">
+            <div class="section-inner">
+                <div class="section-card" style="padding: clamp(1.5rem, 3vw, 2.2rem);">
+                    <div class="section-heading reveal">
+                        <div class="section-kicker">Contact</div>
+                        <h2>Start the conversation.</h2>
+                        <p>Interested in the academy, advisory support, partnership opportunities, or hiring pathways? Send a message and the IDR team can follow up.</p>
+                    </div>
+
+                    <div class="contact-grid">
+                        <aside class="contact-panel reveal">
+                            <span class="eyebrow">Direct details</span>
+                            <h3>Ready to learn more?</h3>
+                            <p>IDR is based in London with remote collaboration options. Typical responses arrive within two business days for partnership, training, and advisory enquiries.</p>
+
+                            <ul class="contact-list">
+                                <li><a href="mailto:info@instituteofdigitalrisk.org">info@instituteofdigitalrisk.org</a></li>
+                                <li>+44 (0) 123 456 7890</li>
+                                <li>London, UK with remote delivery options</li>
+                            </ul>
+
+                            <ul class="link-list">
+                                <li>Academy programmes and bootcamps</li>
+                                <li>Advisory and framework implementation support</li>
+                                <li>Industry partnerships and talent conversations</li>
+                            </ul>
+                        </aside>
+
+                        <div class="form-shell reveal">
+                            <span class="eyebrow">Send a note</span>
+                            <h3>Tell us what you are looking for.</h3>
+                            <p>This demo form is front-end only, but the interaction is ready for a backend or form service to be wired in later.</p>
+
+                            <form id="contactForm" action="#" method="POST" novalidate>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="name">Full name</label>
+                                        <input type="text" id="name" name="name" required placeholder="Your full name">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="email">Email address</label>
+                                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="message">Message</label>
+                                        <textarea id="message" name="message" required placeholder="Tell us about your interest in IDR."></textarea>
+                                    </div>
+
+                                    <button type="submit" class="button button-primary form-submit">Send message</button>
+                                </div>
+                                <div id="formStatus" class="form-status" aria-live="polite"></div>
+                                <p class="form-note">In production, connect this form to a backend endpoint or a service such as Netlify Forms or Formspree.</p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-shell">
+            <div class="footer-brand">
+                <img src="2.png" alt="Institute of Digital Risk">
+                <p>Industry-led training, innovation, and advisory for digital risk.</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer">
+                <a href="#about">About</a>
+                <a href="#services">Model</a>
+                <a href="#community">Community</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <p class="footer-copy">&copy; 2026 Institute of Digital Risk (IDR). All rights reserved. Registered in England and Wales. Company number: 12345678.</p>
+        </div>
+    </footer>
+
+    <script>
+        const siteHeader = document.getElementById("site-header");
+        const mobileToggle = document.querySelector(".mobile-toggle");
+        const navLinks = document.querySelector(".nav-links");
+        const headerOffset = 96;
+
+        const closeMenu = () => {
+            if (!mobileToggle || !navLinks) {
+                return;
+            }
+
+            mobileToggle.setAttribute("aria-expanded", "false");
+            navLinks.classList.remove("is-open");
+            document.body.style.overflow = "";
+        };
+
+        if (mobileToggle && navLinks) {
+            mobileToggle.addEventListener("click", () => {
+                const isOpen = mobileToggle.getAttribute("aria-expanded") === "true";
+                mobileToggle.setAttribute("aria-expanded", String(!isOpen));
+                navLinks.classList.toggle("is-open", !isOpen);
+                document.body.style.overflow = !isOpen && window.innerWidth <= 840 ? "hidden" : "";
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener("click", (event) => {
+                const targetId = anchor.getAttribute("href");
+                if (!targetId || targetId === "#") {
+                    return;
+                }
+
+                const target = document.querySelector(targetId);
+                if (!target) {
+                    return;
+                }
+
+                event.preventDefault();
+                const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+                window.scrollTo({ top, behavior: "smooth" });
+                closeMenu();
+            });
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 840) {
+                document.body.style.overflow = "";
+                if (navLinks) {
+                    navLinks.classList.remove("is-open");
+                }
+                if (mobileToggle) {
+                    mobileToggle.setAttribute("aria-expanded", "false");
+                }
+            }
+        });
+        window.addEventListener("scroll", () => {
+            if (!siteHeader) {
+                return;
+            }
+
+            siteHeader.classList.toggle("is-scrolled", window.scrollY > 10);
+        });
+
+        const revealItems = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    entry.target.classList.add("is-visible");
+                    obs.unobserve(entry.target);
+                });
+            }, { threshold: 0.18 });
+
+            revealItems.forEach((item) => observer.observe(item));
+        } else {
+            revealItems.forEach((item) => item.classList.add("is-visible"));
+        }
+
+        const contactForm = document.getElementById("contactForm");
+        const formStatus = document.getElementById("formStatus");
+
+        if (contactForm && formStatus) {
+            contactForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                if (!contactForm.reportValidity()) {
+                    formStatus.textContent = "Please complete the required fields before sending.";
+                    return;
+                }
+
+                const formData = new FormData(contactForm);
+                const name = (formData.get("name") || "there").toString().trim();
+
+                formStatus.textContent = "Thanks, " + name + ". This demo captured your message locally.";
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
